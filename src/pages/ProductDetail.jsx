@@ -30,12 +30,33 @@ export default function ProductDetail() {
 
   if (loading) return <Loading />;
   if (error)
-    return <p style={{ color: "red", padding: "2rem" }}>Error: {error}</p>;
+    return (
+      <p
+        style={{
+          color: "red",
+          padding: "2rem 1rem",
+          maxWidth: "900px",
+          margin: "0 auto",
+        }}
+      >
+        Error: {error}
+      </p>
+    );
   if (!product)
-    return <p style={{ padding: "2rem" }}>Produk tidak ditemukan.</p>;
+    return (
+      <p style={{ padding: "2rem 1rem", maxWidth: "900px", margin: "0 auto" }}>
+        Produk tidak ditemukan.
+      </p>
+    );
 
   return (
-    <div style={{ maxWidth: "900px", margin: "0 auto", padding: "2rem" }}>
+    <div
+      style={{
+        maxWidth: "1000px",
+        margin: "0 auto",
+        padding: "1rem",
+      }}
+    >
       <Link to="/" style={{ textDecoration: "none", color: "#1B4F72" }}>
         ← Kembali ke katalog
       </Link>
@@ -44,7 +65,7 @@ export default function ProductDetail() {
         style={{
           marginTop: "1rem",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
           gap: "1.5rem",
           alignItems: "start",
         }}
@@ -59,7 +80,7 @@ export default function ProductDetail() {
           <img
             src={product.image}
             alt={product.title}
-            style={{ width: "100%", height: "380px", objectFit: "contain" }}
+            style={{ width: "100%", height: "300px", objectFit: "contain" }}
           />
         </div>
 
@@ -95,6 +116,8 @@ export default function ProductDetail() {
               color: "white",
               cursor: "pointer",
               fontSize: "1rem",
+              width: "100%",
+              maxWidth: "300px",
             }}
           >
             + Tambah ke Keranjang

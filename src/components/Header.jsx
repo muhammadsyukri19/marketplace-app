@@ -9,23 +9,32 @@ export default function Header() {
       style={{
         background: "#1B4F72",
         color: "white",
-        padding: "1rem 2rem",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
+        padding: "1rem",
       }}
     >
-      <Link to="/" style={{ color: "white", textDecoration: "none" }}>
-        <h1 style={{ margin: 0, fontSize: "1.5rem" }}>CBSE Store</h1>
-      </Link>
-      <nav style={{ display: "flex", gap: "1.5rem", alignItems: "center" }}>
+      <div
+        style={{
+          maxWidth: "1200px",
+          margin: "0 auto",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "0.5rem",
+        }}
+      >
         <Link to="/" style={{ color: "white", textDecoration: "none" }}>
-          Home
+          <h1 style={{ margin: 0, fontSize: "1.3rem" }}>CBSE Store</h1>
         </Link>
-        <Link to="/cart" style={{ color: "white", textDecoration: "none" }}>
-          Cart ({totalItems})
-        </Link>
-      </nav>
+        <nav style={{ display: "flex", gap: "1rem", alignItems: "center" }}>
+          <Link to="/" style={{ color: "white", textDecoration: "none" }}>
+            Home
+          </Link>
+          <Link to="/cart" style={{ color: "white", textDecoration: "none" }}>
+            Cart ({totalItems})
+          </Link>
+        </nav>
+      </div>
     </header>
   );
 }

@@ -45,7 +45,13 @@ export default function Home() {
   if (error) return <p style={{ color: "red" }}>Error: {error}</p>;
 
   return (
-    <div style={{ padding: "2rem" }}>
+    <div
+      style={{
+        padding: "1rem",
+        maxWidth: "1200px",
+        margin: "0 auto",
+      }}
+    >
       <h2>Katalog Produk</h2>
 
       <SearchBar
@@ -100,8 +106,8 @@ export default function Home() {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
-          gap: "1.5rem",
+          gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+          gap: "1rem",
         }}
       >
         {filteredProducts.map((product) => (

@@ -48,7 +48,7 @@ function cartReducer(state, action) {
 
     case "UPDATE_QUANTITY": {
       const { productId, quantity } = action.payload;
-      if (quantity <= 0) {
+      if (quantity < 1) {
         const newItems = state.items.filter((item) => item.id !== productId);
         return summarizeCart(newItems);
       }
